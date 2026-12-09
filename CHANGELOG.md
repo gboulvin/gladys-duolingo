@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Duolingo integration: a device with the day streak, the daily goal and the total XP, read from the public profile (cloud only).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The SDK is already at its latest version (0.16.1).
 
-[Unreleased]: https://github.com/gboulvin/gladys-duolingo/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-duolingo/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-duolingo/releases/tag/v1.1.0

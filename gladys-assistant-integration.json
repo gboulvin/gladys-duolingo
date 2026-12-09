@@ -8,8 +8,8 @@
     "de": "Duolingo-Serie, Tagesziel und XP in Gladys verfolgen.",
     "es": "Sigue tu racha de Duolingo, el objetivo diario y la XP en Gladys."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-duolingo:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-duolingo:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-duolingo/main/cover.png",
   "categories": ["leisure"],
