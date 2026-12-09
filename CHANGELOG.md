@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-09
+
 ## [1.1.0] - 2026-12-09
 
 ### Added
@@ -26,5 +28,6 @@ the notes of the version's GitHub Release.
 
 - The SDK is already at its latest version (0.16.1).
 
-[Unreleased]: https://github.com/gboulvin/gladys-duolingo/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-duolingo/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-duolingo/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-duolingo/releases/tag/v1.1.0
