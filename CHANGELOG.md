@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Duolingo integration, created from the Gladys JavaScript template.
+- Duolingo integration: a device with the day streak, the daily goal and the total XP, read from the public profile (cloud only).
+- Scene triggers `goal_reached` and `streak_lost`, scene action `refresh_profile`, dashboard widget `duolingo_progress`.
+- Manifest texts and documentation in English, French, German and Spanish, and a Duolingo cover image.
+
+### Removed
+
+- The template demo devices and the Open-Meteo example.
+
+### Changed
+
+- The SDK is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-duolingo/commits/main

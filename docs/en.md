@@ -1,20 +1,22 @@
 # Duolingo
 
-Série et objectifs du jour
+Follow your Duolingo day streak, daily goal and XP in Gladys.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Duolingo** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **Duolingo** and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter your **Duolingo username**. Only the public profile is read (no password, no token): the profile must be public. Optionally set your **time zone** (it decides when your day starts for the daily goal) and the **refresh interval** (5 minutes minimum). Use the **Test the connection** button to check. The integration is cloud only: Duolingo has no local API.
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates one device, _Duolingo (username)_, with three sensors: **Day streak** (days), **Daily goal reached** (1 once the streak was extended today) and **Total XP**.
+
+## Scenes and dashboards
+
+**Triggers**: _Daily goal reached_ (variables `streak`, `total_xp`) and _Streak lost_ (variable `previous_streak`). **Action**: _Refresh Duolingo_ reads the profile now and returns `streak`, `goal_reached` and `total_xp`. **Widget**: _Duolingo progress_ shows the streak, the XP, the daily goal, the course and a refresh button.
 
 ## Help
 

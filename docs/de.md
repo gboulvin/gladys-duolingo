@@ -1,21 +1,23 @@
 # Duolingo
 
-Duolingo-Integration für Gladys Assistant.
+Duolingo-Serie, Tagesziel und XP in Gladys verfolgen.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Duolingo** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Öffne in Gladys **Integrationen** und den Store für externe Integrationen, suche **Duolingo** und klicke auf **Installieren**.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffne den Tab **Konfiguration** und gib deinen **Duolingo-Benutzernamen** ein. Es wird nur das öffentliche Profil gelesen (kein Passwort, kein Token): Das Profil muss öffentlich sein. Optional kannst du die **Zeitzone** (sie bestimmt den Tagesbeginn für das Tagesziel) und das **Aktualisierungsintervall** (mindestens 5 Minuten) festlegen. Mit **Verbindung testen** prüfst du alles. Die Integration arbeitet nur über die Cloud: Duolingo hat keine lokale API.
 
-## Verwendung
+## Geräte
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Die Integration legt ein Gerät an, _Duolingo (Benutzername)_, mit drei Sensoren: **Serie** (Tage), **Tagesziel erreicht** (1, sobald die Serie heute verlängert wurde) und **Gesamt-XP**.
+
+## Szenen und Dashboards
+
+**Auslöser**: _Tagesziel erreicht_ (Variablen `streak`, `total_xp`) und _Serie verloren_ (Variable `previous_streak`). **Aktion**: _Duolingo aktualisieren_ liest das Profil sofort und liefert `streak`, `goal_reached` und `total_xp`. **Widget**: _Duolingo-Fortschritt_ zeigt Serie, XP, Tagesziel, Kurs und eine Schaltfläche zum Aktualisieren.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-duolingo/issues).
+Fragen oder Probleme? Frage im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffne ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-duolingo/issues).
