@@ -3,176 +3,272 @@
   "type": "device",
   "name": "Duolingo",
   "description": {
-    "en": "Série et objectifs du jour",
-    "fr": "Intégration Duolingo pour Gladys Assistant.",
-    "de": "Duolingo-Integration für Gladys Assistant.",
-    "es": "Integración de Duolingo para Gladys Assistant."
+    "en": "Follow your Duolingo day streak, daily goal and XP in Gladys.",
+    "fr": "Suivez votre série Duolingo, l'objectif du jour et l'XP dans Gladys.",
+    "de": "Duolingo-Serie, Tagesziel und XP in Gladys verfolgen.",
+    "es": "Sigue tu racha de Duolingo, el objetivo diario y la XP en Gladys."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-duolingo:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-duolingo/main/cover.png",
   "categories": ["leisure"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the username of your Duolingo account. Only the public profile is read: no password, no token. The profile must be public.",
+        "fr": "Saisissez le nom d'utilisateur de votre compte Duolingo. Seul le profil public est lu : ni mot de passe, ni jeton. Le profil doit être public.",
+        "de": "Gib den Benutzernamen deines Duolingo-Kontos ein. Es wird nur das öffentliche Profil gelesen: kein Passwort, kein Token. Das Profil muss öffentlich sein.",
+        "es": "Indica el usuario de tu cuenta de Duolingo. Solo se lee el perfil público: sin contraseña ni token. El perfil debe ser público."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Duolingo username",
+        "fr": "Nom d'utilisateur Duolingo",
+        "de": "Duolingo-Benutzername",
+        "es": "Usuario de Duolingo"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The username shown on your Duolingo profile.",
+        "fr": "Le nom d'utilisateur affiché sur votre profil Duolingo.",
+        "de": "Der Benutzername deines Duolingo-Profils.",
+        "es": "El usuario que aparece en tu perfil de Duolingo."
+      },
+      "placeholder": {
+        "en": "e.g. luis",
+        "fr": "ex. luis",
+        "de": "z. B. luis",
+        "es": "p. ej. luis"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "timezone",
+      "type": "string",
+      "label": {
+        "en": "Time zone",
+        "fr": "Fuseau horaire",
+        "de": "Zeitzone",
+        "es": "Zona horaria"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "IANA time zone deciding when your day starts for the daily goal.",
+        "fr": "Fuseau horaire IANA qui détermine le début de la journée pour l'objectif du jour.",
+        "de": "IANA-Zeitzone, die den Tagesbeginn für das Tagesziel bestimmt.",
+        "es": "Zona horaria IANA que define el inicio del día para el objetivo diario."
+      },
+      "placeholder": {
+        "en": "e.g. Europe/Paris",
+        "fr": "ex. Europe/Paris",
+        "de": "z. B. Europe/Berlin",
+        "es": "p. ej. Europe/Madrid"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "UTC"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the profile is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture du profil, en secondes (5 minutes minimum).",
+        "de": "Wie oft das Profil gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura del perfil, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "goal_reached",
+      "label": {
+        "en": "Daily goal reached",
+        "fr": "Objectif du jour atteint",
+        "de": "Tagesziel erreicht",
+        "es": "Objetivo diario cumplido"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The day streak was extended today: the daily goal is done.",
+        "fr": "La série a été prolongée aujourd'hui : l'objectif du jour est atteint.",
+        "de": "Die Serie wurde heute verlängert: das Tagesziel ist erreicht.",
+        "es": "La racha se amplió hoy: el objetivo diario está cumplido."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "streak",
+          "type": "number",
+          "label": {
+            "en": "Day streak",
+            "fr": "Série",
+            "de": "Serie",
+            "es": "Racha"
+          }
+        },
+        {
+          "key": "total_xp",
+          "type": "number",
+          "label": {
+            "en": "Total XP",
+            "fr": "XP total",
+            "de": "Gesamt-XP",
+            "es": "XP total"
+          }
+        }
+      ]
+    },
+    {
+      "key": "streak_lost",
+      "label": {
+        "en": "Streak lost",
+        "fr": "Série perdue",
+        "de": "Serie verloren",
+        "es": "Racha perdida"
+      },
+      "description": {
+        "en": "The day streak fell back to zero.",
+        "fr": "La série est retombée à zéro.",
+        "de": "Die Serie ist auf null zurückgefallen.",
+        "es": "La racha volvió a cero."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "previous_streak",
+          "type": "number",
+          "label": {
+            "en": "Previous streak",
+            "fr": "Série précédente",
+            "de": "Vorherige Serie",
+            "es": "Racha anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_profile",
+      "label": {
+        "en": "Refresh Duolingo",
+        "fr": "Actualiser Duolingo",
+        "de": "Duolingo aktualisieren",
+        "es": "Actualizar Duolingo"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read the profile now and return the streak, goal and XP.",
+        "fr": "Lit le profil maintenant et renvoie série, objectif et XP.",
+        "de": "Liest das Profil jetzt und liefert Serie, Ziel und XP.",
+        "es": "Lee el perfil ahora y devuelve racha, objetivo y XP."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "streak",
+          "type": "number",
+          "label": {
+            "en": "Day streak",
+            "fr": "Série",
+            "de": "Serie",
+            "es": "Racha"
+          }
+        },
+        {
+          "key": "goal_reached",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Daily goal reached",
+            "fr": "Objectif du jour atteint",
+            "de": "Tagesziel erreicht",
+            "es": "Objetivo diario cumplido"
+          }
+        },
+        {
+          "key": "total_xp",
+          "type": "number",
+          "label": {
+            "en": "Total XP",
+            "fr": "XP total",
+            "de": "Gesamt-XP",
+            "es": "XP total"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "duolingo_progress",
+      "label": {
+        "en": "Duolingo progress",
+        "fr": "Progression Duolingo",
+        "de": "Duolingo-Fortschritt",
+        "es": "Progreso de Duolingo"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Day streak, total XP, daily goal and a refresh button.",
+        "fr": "Série, XP total, objectif du jour et bouton d'actualisation.",
+        "de": "Serie, Gesamt-XP, Tagesziel und Aktualisieren-Schaltfläche.",
+        "es": "Racha, XP total, objetivo diario y botón de actualización."
+      },
+      "icon": "award",
       "action_timeout_seconds": 15
     }
   ]
