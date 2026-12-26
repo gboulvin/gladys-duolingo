@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-26
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -42,7 +44,8 @@ the notes of the version's GitHub Release.
 
 - The SDK is already at its latest version (0.16.1).
 
-[Unreleased]: https://github.com/gboulvin/gladys-duolingo/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-duolingo/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/gboulvin/gladys-duolingo/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/gboulvin/gladys-duolingo/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/gboulvin/gladys-duolingo/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-duolingo/releases/tag/v1.1.0
