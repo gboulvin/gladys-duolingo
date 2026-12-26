@@ -12,10 +12,24 @@ const FIELDS = 'username,streak,streakData,totalXp,courses,currentCourseId';
  */
 export function dayInZone(date, timeZone) {
   try {
-    return new Intl.DateTimeFormat('en-CA', { timeZone }).format(date);
+    return dayFormatter(timeZone).format(date);
   } catch {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC' }).format(date);
+    return UTC_DAY.format(date);
   }
+}
+
+// Each Intl.DateTimeFormat holds native memory the GC does not see: build one
+// per time zone, then reuse it. An invalid zone still throws, and is not cached.
+const UTC_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC' });
+const dayFormatters = new Map();
+
+function dayFormatter(timeZone) {
+  let formatter = dayFormatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-CA', { timeZone });
+    dayFormatters.set(timeZone, formatter);
+  }
+  return formatter;
 }
 
 /**
